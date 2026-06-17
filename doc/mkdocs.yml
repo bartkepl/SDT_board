@@ -1,4 +1,5 @@
 site_name: SDT Board Documentation
+site_url: https://bartkepl.github.io/SDT_board/
 site_description: Dokumentacja urządzenia SDT — USB-termometr z interfejsem SCPI
 site_author: bartkepl
 docs_dir: docs
