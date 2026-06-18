@@ -1,0 +1,8 @@
+# SDT Board Companion — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+pyvisa>=1.13        # VISA instrument control layer
+pyvisa-py>=0.7      # pure-Python VISA backend (use ResourceManager('@py'))
+pyusb>=1.2          # USB transport for the pyvisa-py backend
+matplotlib>=3.7     # live measurement plotting
+ttkthemes>=3.2      # optional: nicer Tk theming (app falls back to stock ttk)
