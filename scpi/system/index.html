@@ -1,0 +1,2124 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Dokumentacja urządzenia SDT — USB-termometr z interfejsem SCPI">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/SDT_board/scpi/system/">
+      
+      
+        <link rel="prev" href="../ieee488/">
+      
+      
+        <link rel="next" href="../sensor/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>SYSTem - SDT Board Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#system-komendy-systemowe" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href="../.." title="SDT Board Documentation" class="md-header__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SDT Board Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SYSTem
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Ciemny motyw"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ciemny motyw" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Jasny motyw"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Jasny motyw" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Zakładki" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Strona główna
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pierwsze kroki
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Komendy SCPI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sprzęt
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Firmware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../todo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  TODO
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SDT Board Documentation" class="md-nav__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SDT Board Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strona główna
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pierwsze kroki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Komendy SCPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Komendy SCPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ieee488/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IEEE 488.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYSTem
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYSTem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systemerrornext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ERRor[:NEXT]?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemerrorcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ERRor:COUNt?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:VERSion?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ID?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systembootloaderenter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:BOOTloader:ENter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemrst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:RST
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfig-zarzadzanie-konfiguracja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig — Zarządzanie konfiguracją
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SYSTem:CONFig — Zarządzanie konfiguracją">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trojwarstwowy-system-pamieci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trójwarstwowy system pamięci
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigsave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:SAVE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigrestore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:RESTore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigrecall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:RECall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigdirty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:DIRty?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie-komend-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie komend CONFig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Podsumowanie komend CONFig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametry-przechowywane-w-konfiguracji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parametry przechowywane w konfiguracji
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kody-bledow-scpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kody błędów SCPI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kody błędów SCPI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bedy-urzadzenia-device-specific-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy urządzenia (Device-specific errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-wykonania-execution-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy wykonania (Execution errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-skadni-command-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy składni (Command errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-danych-pytania-query-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy danych pytania (Query errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SENSor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DISPlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CALibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprzęt
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprzęt
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czujniki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wyświetlacz DLR2416
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../firmware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Firmware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../firmware/sensor-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API czujników
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../firmware/display-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API wyświetlacza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../todo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systemerrornext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ERRor[:NEXT]?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemerrorcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ERRor:COUNt?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:VERSion?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:ID?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systembootloaderenter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:BOOTloader:ENter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemrst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:RST
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfig-zarzadzanie-konfiguracja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig — Zarządzanie konfiguracją
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SYSTem:CONFig — Zarządzanie konfiguracją">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trojwarstwowy-system-pamieci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trójwarstwowy system pamięci
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigsave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:SAVE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigrestore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:RESTore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigrecall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:RECall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemconfigdirty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYSTem:CONFig:DIRty?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie-komend-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie komend CONFig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Podsumowanie komend CONFig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parametry-przechowywane-w-konfiguracji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parametry przechowywane w konfiguracji
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kody-bledow-scpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kody błędów SCPI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kody błędów SCPI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bedy-urzadzenia-device-specific-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy urządzenia (Device-specific errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-wykonania-execution-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy wykonania (Execution errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-skadni-command-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy składni (Command errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedy-danych-pytania-query-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Błędy danych pytania (Query errors)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#podsumowanie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podsumowanie
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="system-komendy-systemowe">SYSTem — Komendy systemowe<a class="headerlink" href="#system-komendy-systemowe" title="Permanent link">&para;</a></h1>
+<p>Komendy <code>SYSTem:</code> służą do zarządzania urządzeniem: obsługi błędów, wersjonowania, identyfikacji MCU, restartu i wejścia w tryb aktualizacji firmware.</p>
+<hr />
+<h2 id="systemerrornext"><code>SYSTem:ERRor[:NEXT]?</code><a class="headerlink" href="#systemerrornext" title="Permanent link">&para;</a></h2>
+<p>Odczytuje i usuwa z kolejki następny błąd SCPI.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:ERRor?</code> lub <code>SYSTem:ERRor:NEXT?</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> <code>&lt;kod&gt;,"&lt;opis&gt;"</code></p>
+<table>
+<thead>
+<tr>
+<th>Wynik</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0,"No error"</code></td>
+<td>Kolejka błędów jest pusta</td>
+</tr>
+<tr>
+<td><code>-222,"Data out of range"</code></td>
+<td>Parametr poza dopuszczalnym zakresem</td>
+</tr>
+<tr>
+<td><code>-241,"Hardware missing"</code></td>
+<td>Czujnik nie wykryty</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">err</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ERRor:NEXT?&#39;</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>   <span class="c1"># -241,&quot;Hardware missing&quot;</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Odczytuj błędy w pętli, dopóki wartość kodu != 0:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">err</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ERRor?&#39;</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="k">break</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Błąd: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</code></pre></div></p>
+</div>
+<hr />
+<h2 id="systemerrorcount"><code>SYSTem:ERRor:COUNt?</code><a class="headerlink" href="#systemerrorcount" title="Permanent link">&para;</a></h2>
+<p>Zwraca liczbę błędów aktualnie w kolejce.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:ERRor:COUNt?</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> liczba całkowita ≥ 0</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ERRor:COUNt?&#39;</span><span class="p">))</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Błędów w kolejce: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="systemversion"><code>SYSTem:VERSion?</code><a class="headerlink" href="#systemversion" title="Permanent link">&para;</a></h2>
+<p>Zwraca numer wersji standardu SCPI zaimplementowanego w urządzeniu.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:VERSion?</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> <code>1999</code> (odpowiada wersji SCPI 1999.0)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:VERSion?&#39;</span><span class="p">))</span>   <span class="c1"># 1999</span>
+</code></pre></div>
+<hr />
+<h2 id="systemid"><code>SYSTem:ID?</code><a class="headerlink" href="#systemid" title="Permanent link">&para;</a></h2>
+<p>Zwraca numer seryjny MCU.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:ID? [SHORT|LONG]</code><br />
+<strong>Parametry:</strong> opcjonalny wybór formatu</p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Format</th>
+<th>Długość</th>
+<th>Źródło danych</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHORT</code> (domyślny)</td>
+<td>FNV-1a hash 20 bajtów → hex</td>
+<td><strong>8 znaków</strong></td>
+<td>DEVID + REVID + UID 96-bit</td>
+</tr>
+<tr>
+<td><code>LONG</code></td>
+<td>20 bajtów danych MCU → hex</td>
+<td><strong>40 znaków</strong></td>
+<td>DEVID + REVID + UID 96-bit</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Skład 20 bajtów</p>
+<p><code>HAL_GetDEVID()</code> (4B) + <code>HAL_GetREVID()</code> (4B) + <code>UID_Word0</code> (4B) + <code>UID_Word1</code> (4B) + <code>UID_Word2</code> (4B)</p>
+<p>SHORT to 8-znakowy hash FNV-1a — unikalny per układ, ale nie odwracalny.<br />
+LONG to 40-znakowy hex dump tych samych 20 bajtów.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ID?&#39;</span><span class="p">))</span>          <span class="c1"># np. A1B2C3D4  (8 znaków, domyślny SHORT)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ID? SHORT&#39;</span><span class="p">))</span>    <span class="c1"># A1B2C3D4</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:ID? LONG&#39;</span><span class="p">))</span>     <span class="c1"># pełne 40 znaków hex</span>
+</code></pre></div>
+<hr />
+<h2 id="systembootloaderenter"><code>SYSTem:BOOTloader:ENter</code><a class="headerlink" href="#systembootloaderenter" title="Permanent link">&para;</a></h2>
+<p>Wchodzi w tryb USB DFU (Device Firmware Upgrade) w celu aktualizacji firmware.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:BOOTloader:ENter</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> brak (urządzenie natychmiast restartuje)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:BOOTloader:ENter&#39;</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Działanie</p>
+<p>Komenda:</p>
+<ol>
+<li>Wyłącza wyświetlacz</li>
+<li>Wyłącza wszystkie przerwania i SysTick</li>
+<li>Deinicjalizuje RCC</li>
+<li>Przekazuje sterowanie do ROM bootloadera STM32 pod adresem <code>0x1FFF0000</code></li>
+</ol>
+<p>Po tej komendzie urządzenie znika z listy portów SCPI i pojawia się jako urządzenie DFU. Użyj <strong>STM32CubeProgrammer</strong> lub <code>dfu-util</code> do wgrania nowego firmware.</p>
+</div>
+<hr />
+<h2 id="systemrst"><code>SYSTem:RST</code><a class="headerlink" href="#systemrst" title="Permanent link">&para;</a></h2>
+<p>Wykonuje programowy reset MCU.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:RST</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> brak</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:RST&#39;</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Odpowiednik komendy <code>*RST</code>. Wywołuje <code>HAL_NVIC_SystemReset()</code>.</p>
+</div>
+<hr />
+<h2 id="systemconfig-zarzadzanie-konfiguracja">SYSTem:CONFig — Zarządzanie konfiguracją<a class="headerlink" href="#systemconfig-zarzadzanie-konfiguracja" title="Permanent link">&para;</a></h2>
+<p>Komendy <code>SYSTem:CONFig:</code> umożliwiają trwały zapis, przywracanie i reset parametrów urządzenia w pamięci FLASH.</p>
+<h3 id="trojwarstwowy-system-pamieci">Trójwarstwowy system pamięci<a class="headerlink" href="#trojwarstwowy-system-pamieci" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Adres FLASH</th>
+<th>Strona</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEFAULT</td>
+<td><code>0x0801C000</code></td>
+<td>56</td>
+<td>Wartości fabryczne — const, zapisane jako część firmware, nigdy nie nadpisywane</td>
+</tr>
+<tr>
+<td>PRIMARY</td>
+<td><code>0x0801C800</code></td>
+<td>57</td>
+<td>Aktywna konfiguracja — wczytywana przy starcie, zapisywana przez <code>SAVE</code></td>
+</tr>
+<tr>
+<td>BACKUP</td>
+<td><code>0x0801D000</code></td>
+<td>58</td>
+<td>Kopia PRIMARY — używana gdy PRIMARY jest uszkodzony (błąd CRC)</td>
+</tr>
+</tbody>
+</table>
+<p>Każdy blok jest zabezpieczony CRC-32 (sprzętowe peryferium STM32). DEFAULT jest walidowany tylko po magic word (CRC = 0 — wartość kompilowana statycznie).</p>
+<p><strong>Priorytet ładowania przy starcie:</strong><br />
+PRIMARY (CRC OK) → BACKUP (CRC OK, naprawa PRIMARY) → DEFAULT (magic OK) → wartości hardcoded</p>
+<p>Zmiany parametrów (sensor, display) są przechowywane w RAM do momentu jawnego <code>SAVE</code>. Wskaźnik <code>DIRty?</code> informuje, czy RAM różni się od PRIMARY w FLASH.</p>
+<hr />
+<h2 id="systemconfigsave"><code>SYSTem:CONFig:SAVE</code><a class="headerlink" href="#systemconfigsave" title="Permanent link">&para;</a></h2>
+<p>Zapisuje bieżącą konfigurację RAM do PRIMARY i BACKUP z obliczonym CRC-32.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:CONFig:SAVE</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> brak<br />
+<strong>Błędy:</strong> <code>-240 Hardware error</code> gdy zapis do FLASH się nie powiódł</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;DISPlay:BRIGhtness 50&#39;</span><span class="p">)</span>   <span class="c1"># zmiana w RAM</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:SAVE&#39;</span><span class="p">)</span>      <span class="c1"># zapis do FLASH</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># po resecie jasność nadal wynosi 50</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Operacja kasuje i przeprogramowuje dwie strony FLASH po 2 KB każda (PRIMARY + BACKUP). Może potrwać ok. 30–60 ms.</p>
+</div>
+<hr />
+<h2 id="systemconfigrestore"><code>SYSTem:CONFig:RESTore</code><a class="headerlink" href="#systemconfigrestore" title="Permanent link">&para;</a></h2>
+<p>Przywraca PRIMARY z bloku BACKUP. Używane do naprawy uszkodzonego PRIMARY.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:CONFig:RESTore</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> brak<br />
+<strong>Błędy:</strong> <code>-230 Data corrupt</code> gdy BACKUP ma błędny CRC; <code>-240 Hardware error</code> gdy zapis się nie powiódł</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:RESTore&#39;</span><span class="p">)</span>   <span class="c1"># PRIMARY ← BACKUP</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Bieżące niezapisane zmiany w PRIMARY zostaną utracone. Aktywna konfiguracja RAM zostaje zastąpiona wartościami z BACKUP.</p>
+</div>
+<hr />
+<h2 id="systemconfigrecall"><code>SYSTem:CONFig:RECall</code><a class="headerlink" href="#systemconfigrecall" title="Permanent link">&para;</a></h2>
+<p>Przywraca ustawienia fabryczne: kopiuje DEFAULT do PRIMARY i BACKUP, a następnie stosuje je jako aktywną konfigurację RAM.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:CONFig:RECall</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> brak<br />
+<strong>Błędy:</strong> <code>-240 Hardware error</code> gdy zapis się nie powiódł</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:RECall&#39;</span><span class="p">)</span>    <span class="c1"># PRIMARY ← DEFAULT, BACKUP ← DEFAULT</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;DISPlay:BRIGhtness?&#39;</span><span class="p">)</span>     <span class="c1"># → 20 (wartość domyślna)</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Nadpisuje zarówno PRIMARY jak i BACKUP wartościami fabrycznymi. Ustawień nie można cofnąć (o ile nie masz wcześniej zapisanego BACKUP).</p>
+</div>
+<hr />
+<h2 id="systemconfigdirty"><code>SYSTem:CONFig:DIRty?</code><a class="headerlink" href="#systemconfigdirty" title="Permanent link">&para;</a></h2>
+<p>Zwraca 1 jeśli bieżąca konfiguracja RAM różni się od PRIMARY w FLASH (są niezapisane zmiany), 0 jeśli są identyczne.</p>
+<p><strong>Składnia:</strong> <code>SYSTem:CONFig:DIRty?</code><br />
+<strong>Parametry:</strong> brak<br />
+<strong>Odpowiedź:</strong> <code>0</code> lub <code>1</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SENSor:READperiod 500&#39;</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">dirty</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:DIRty?&#39;</span><span class="p">))</span>  <span class="c1"># → 1</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:SAVE&#39;</span><span class="p">)</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">dirty</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;SYSTem:CONFig:DIRty?&#39;</span><span class="p">))</span>  <span class="c1"># → 0</span>
+</code></pre></div>
+<hr />
+<h2 id="podsumowanie-komend-config">Podsumowanie komend CONFig<a class="headerlink" href="#podsumowanie-komend-config" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Komenda</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYSTem:CONFig:SAVE</code></td>
+<td>RAM snapshot → PRIMARY + BACKUP (z CRC)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:RESTore</code></td>
+<td>BACKUP → PRIMARY (naprawa)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:RECall</code></td>
+<td>DEFAULT → PRIMARY + BACKUP (reset fabryczny)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:DIRty?</code></td>
+<td><code>1</code> jeśli są niezapisane zmiany</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parametry-przechowywane-w-konfiguracji">Parametry przechowywane w konfiguracji<a class="headerlink" href="#parametry-przechowywane-w-konfiguracji" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Domyślna wartość</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DISPlay:BRIGhtness</code></td>
+<td>20 %</td>
+</tr>
+<tr>
+<td><code>DISPlay:STATe</code></td>
+<td>ON (1)</td>
+</tr>
+<tr>
+<td><code>DISPlay:SOURce</code></td>
+<td>0 (pomiar)</td>
+</tr>
+<tr>
+<td><code>SENSor:READperiod</code></td>
+<td>1000 ms</td>
+</tr>
+<tr>
+<td><code>SENSor:AVErage</code></td>
+<td>1 (SHT45) / 8 (TMP117)</td>
+</tr>
+<tr>
+<td><code>SENSor:PRECision</code></td>
+<td>HIGH (SHT45)</td>
+</tr>
+<tr>
+<td><code>SENSor:MODe</code></td>
+<td>CONTINUOUS (TMP117)</td>
+</tr>
+<tr>
+<td><code>SENSor:CONVrate</code></td>
+<td>4 (1 s, TMP117)</td>
+</tr>
+<tr>
+<td><code>SENSor:ALERt:HIGH</code></td>
+<td>80.0 °C (TMP117)</td>
+</tr>
+<tr>
+<td><code>SENSor:ALERt:LOW</code></td>
+<td>−10.0 °C (TMP117)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kody-bledow-scpi">Kody błędów SCPI<a class="headerlink" href="#kody-bledow-scpi" title="Permanent link">&para;</a></h2>
+<p>Tabela błędów generowanych przez SDT Board:</p>
+<h3 id="bedy-urzadzenia-device-specific-errors">Błędy urządzenia (Device-specific errors)<a class="headerlink" href="#bedy-urzadzenia-device-specific-errors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Opis</th>
+<th>Przyczyna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-230</code></td>
+<td>Data corrupt or stale</td>
+<td>Błąd CRC w danych z SHT45</td>
+</tr>
+<tr>
+<td><code>-240</code></td>
+<td>Hardware error</td>
+<td>Błąd komunikacji I2C z TMP117</td>
+</tr>
+<tr>
+<td><code>-241</code></td>
+<td>Hardware missing</td>
+<td>Czujnik nie wykryty podczas startu</td>
+</tr>
+<tr>
+<td><code>-365</code></td>
+<td>Time out error</td>
+<td>Timeout DMA lub I2C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bedy-wykonania-execution-errors">Błędy wykonania (Execution errors)<a class="headerlink" href="#bedy-wykonania-execution-errors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Opis</th>
+<th>Przyczyna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-200</code></td>
+<td>Execution error</td>
+<td>Ogólny błąd wykonania</td>
+</tr>
+<tr>
+<td><code>-220</code></td>
+<td>Parameter error</td>
+<td>Zły format parametru</td>
+</tr>
+<tr>
+<td><code>-221</code></td>
+<td>Settings conflict</td>
+<td>Komenda nieobsługiwana przez aktywny czujnik</td>
+</tr>
+<tr>
+<td><code>-222</code></td>
+<td>Data out of range</td>
+<td>Parametr poza dopuszczalnym zakresem</td>
+</tr>
+<tr>
+<td><code>-223</code></td>
+<td>Too much data</td>
+<td>Zbyt dużo danych</td>
+</tr>
+<tr>
+<td><code>-224</code></td>
+<td>Illegal parameter value</td>
+<td>Niedozwolona wartość parametru</td>
+</tr>
+<tr>
+<td><code>-225</code></td>
+<td>Out of memory</td>
+<td>Brak pamięci</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bedy-skadni-command-errors">Błędy składni (Command errors)<a class="headerlink" href="#bedy-skadni-command-errors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-100</code></td>
+<td>Command error</td>
+</tr>
+<tr>
+<td><code>-102</code></td>
+<td>Syntax error</td>
+</tr>
+<tr>
+<td><code>-103</code></td>
+<td>Invalid separator</td>
+</tr>
+<tr>
+<td><code>-104</code></td>
+<td>Data type error</td>
+</tr>
+<tr>
+<td><code>-108</code></td>
+<td>Parameter not allowed</td>
+</tr>
+<tr>
+<td><code>-109</code></td>
+<td>Missing parameter</td>
+</tr>
+<tr>
+<td><code>-113</code></td>
+<td>Undefined header</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bedy-danych-pytania-query-errors">Błędy danych pytania (Query errors)<a class="headerlink" href="#bedy-danych-pytania-query-errors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-410</code></td>
+<td>Query INTERRUPTED</td>
+</tr>
+<tr>
+<td><code>-420</code></td>
+<td>Query UNTERMINATED</td>
+</tr>
+<tr>
+<td><code>-430</code></td>
+<td>Query DEADLOCKED</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="podsumowanie">Podsumowanie<a class="headerlink" href="#podsumowanie" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Komenda</th>
+<th>Parametr</th>
+<th>Odpowiedź</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYSTem:ERRor[:NEXT]?</code></td>
+<td>—</td>
+<td><code>&lt;kod&gt;,"&lt;opis&gt;"</code></td>
+<td>Następny błąd z kolejki</td>
+</tr>
+<tr>
+<td><code>SYSTem:ERRor:COUNt?</code></td>
+<td>—</td>
+<td>int ≥ 0</td>
+<td>Liczba błędów w kolejce</td>
+</tr>
+<tr>
+<td><code>SYSTem:VERSion?</code></td>
+<td>—</td>
+<td><code>1999</code></td>
+<td>Wersja standardu SCPI</td>
+</tr>
+<tr>
+<td><code>SYSTem:ID? [SHORT\|LONG]</code></td>
+<td><code>SHORT</code>/<code>LONG</code></td>
+<td>string 8 lub 40 znaków</td>
+<td>Numer seryjny MCU</td>
+</tr>
+<tr>
+<td><code>SYSTem:BOOTloader:ENter</code></td>
+<td>—</td>
+<td>—</td>
+<td>Wejście w tryb DFU</td>
+</tr>
+<tr>
+<td><code>SYSTem:RST</code></td>
+<td>—</td>
+<td>—</td>
+<td>Programowy reset MCU</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:SAVE</code></td>
+<td>—</td>
+<td>—</td>
+<td>RAM → PRIMARY + BACKUP (zapis trwały)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:RESTore</code></td>
+<td>—</td>
+<td>—</td>
+<td>BACKUP → PRIMARY (naprawa)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:RECall</code></td>
+<td>—</td>
+<td>—</td>
+<td>DEFAULT → PRIMARY + BACKUP (reset fabryczny)</td>
+</tr>
+<tr>
+<td><code>SYSTem:CONFig:DIRty?</code></td>
+<td>—</td>
+<td><code>0</code>/<code>1</code></td>
+<td>Czy są niezapisane zmiany w RAM</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

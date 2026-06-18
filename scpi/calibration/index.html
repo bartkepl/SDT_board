@@ -1,0 +1,1657 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Dokumentacja urządzenia SDT — USB-termometr z interfejsem SCPI">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/SDT_board/scpi/calibration/">
+      
+      
+        <link rel="prev" href="../display/">
+      
+      
+        <link rel="next" href="../../hardware/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>CALibration - SDT Board Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#calibration-kalibracja-wielomianowa" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href="../.." title="SDT Board Documentation" class="md-header__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SDT Board Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CALibration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Ciemny motyw"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ciemny motyw" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Jasny motyw"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Jasny motyw" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Zakładki" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Strona główna
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pierwsze kroki
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Komendy SCPI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sprzęt
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Firmware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../todo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  TODO
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SDT Board Documentation" class="md-nav__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SDT Board Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strona główna
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pierwsze kroki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Komendy SCPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Komendy SCPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ieee488/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IEEE 488.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYSTem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SENSor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DISPlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CALibration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CALibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zasada-dziaania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zasada działania
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proces-kalibracji-krok-po-kroku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proces kalibracji — krok po kroku
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proces kalibracji — krok po kroku">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-zebranie-punktow-pomiarowych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Zebranie punktów pomiarowych
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dopasowanie-wielomianu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dopasowanie wielomianu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-wysanie-wspoczynnikow-do-urzadzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Wysłanie współczynników do urządzenia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-weryfikacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Weryfikacja
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#komendy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Komendy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Komendy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calibrationcoefficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:COEFficient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationcoefficient_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:COEFficient?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:STATe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationstate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:STATe?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationdate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:DATE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationdate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:DATE?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationreset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:RESet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wybor-stopnia-wielomianu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wybór stopnia wielomianu
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprzęt
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprzęt
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czujniki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wyświetlacz DLR2416
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../firmware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Firmware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../firmware/sensor-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API czujników
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../firmware/display-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API wyświetlacza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../todo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#zasada-dziaania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zasada działania
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proces-kalibracji-krok-po-kroku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proces kalibracji — krok po kroku
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proces kalibracji — krok po kroku">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-zebranie-punktow-pomiarowych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Zebranie punktów pomiarowych
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dopasowanie-wielomianu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dopasowanie wielomianu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-wysanie-wspoczynnikow-do-urzadzenia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Wysłanie współczynników do urządzenia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-weryfikacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Weryfikacja
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#komendy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Komendy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Komendy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calibrationcoefficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:COEFficient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationcoefficient_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:COEFficient?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:STATe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationstate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:STATe?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationdate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:DATE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationdate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:DATE?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibrationreset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CALibration:RESet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wybor-stopnia-wielomianu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wybór stopnia wielomianu
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="calibration-kalibracja-wielomianowa">CALibration — Kalibracja wielomianowa<a class="headerlink" href="#calibration-kalibracja-wielomianowa" title="Permanent link">&para;</a></h1>
+<p>Subsystem <code>CALibration:</code> umożliwia korekcję błędów systematycznych czujnika temperatury za pomocą wielomianu stopnia 1–5. Współczynniki są przechowywane w pamięci flash i przeżywają wyłączenie zasilania.</p>
+<hr />
+<h2 id="zasada-dziaania">Zasada działania<a class="headerlink" href="#zasada-dziaania" title="Permanent link">&para;</a></h2>
+<p>Po włączeniu kalibracji każdy odczyt temperatury jest korygowany przed przekazaniem do SCPI i wyświetlacza:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>T_kal = a0 + a1·T + a2·T² + a3·T³ + a4·T⁴ + a5·T⁵
+</code></pre></div>
+<p>Współczynniki domyślne (brak korekcji):</p>
+<table>
+<thead>
+<tr>
+<th>Współczynnik</th>
+<th>Wartość domyślna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>a1</td>
+<td>1.0 (mnożnik liniowy)</td>
+</tr>
+<tr>
+<td>a2 … a5</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<p>Kalibracja jest <strong>nieaktywna</strong> po wyjściu fabrycznym — należy ją jawnie włączyć komendą <code>CAL:STAT ON</code> po wysłaniu współczynników.</p>
+<hr />
+<h2 id="proces-kalibracji-krok-po-kroku">Proces kalibracji — krok po kroku<a class="headerlink" href="#proces-kalibracji-krok-po-kroku" title="Permanent link">&para;</a></h2>
+<h3 id="1-zebranie-punktow-pomiarowych">1. Zebranie punktów pomiarowych<a class="headerlink" href="#1-zebranie-punktow-pomiarowych" title="Permanent link">&para;</a></h3>
+<p>Umieść urządzenie obok wzorca temperatury (kalibrowanego termometru lub punktu lodowego/wrzącego). Dla każdej temperatury zapisz parę:</p>
+<ul>
+<li><strong>T_measured</strong> — odczyt z <code>SENSor:TEMPerature?</code></li>
+<li><strong>T_reference</strong> — wskazanie wzorca</li>
+</ul>
+<p>Zalecana liczba punktów: <strong>≥ 5</strong> na zakres kalibracji. Punkty powinny być równomiernie rozłożone po zakresie.</p>
+<div class="admonition tip">
+<p class="admonition-title">Zalecany zakres</p>
+<p>Czujniki TMP117 i SHT45 mają specyfikację do –40 … +125 °C.
+Praktyczna kalibracja w zakresie <strong>0 … 80 °C</strong> z krokiem co 10–20 °C jest wystarczająca dla większości zastosowań.</p>
+</div>
+<h3 id="2-dopasowanie-wielomianu">2. Dopasowanie wielomianu<a class="headerlink" href="#2-dopasowanie-wielomianu" title="Permanent link">&para;</a></h3>
+<p>Najwygodniej używać zakładki <strong>Calibration</strong> w aplikacji SDT Board Companion:</p>
+<ol>
+<li>Wpisz pary (T_measured, T_reference) w tabelce</li>
+<li>Wybierz stopień wielomianu (zalecane: <strong>2 lub 3</strong> — wyższe stopnie mogą dawać oscylacje poza zakresem danych)</li>
+<li>Kliknij <strong>Fit polynomial</strong></li>
+<li>Sprawdź wykres residuów — powinny być symetryczne i losowe</li>
+</ol>
+<p>Alternatywnie, ręcznie w Pythonie:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">t_meas</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.22</span><span class="p">,</span> <span class="mf">10.38</span><span class="p">,</span> <span class="mf">19.87</span><span class="p">,</span> <span class="mf">30.45</span><span class="p">,</span> <span class="mf">40.19</span><span class="p">,</span> <span class="mf">49.93</span><span class="p">,</span> <span class="mf">60.21</span><span class="p">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">t_ref</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">0.00</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">20.00</span><span class="p">,</span> <span class="mf">30.00</span><span class="p">,</span> <span class="mf">40.00</span><span class="p">,</span> <span class="mf">50.00</span><span class="p">,</span> <span class="mf">60.00</span><span class="p">]</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Stopień 2 — dopasowanie T_ref = f(T_meas)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">coeffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">t_meas</span><span class="p">,</span> <span class="n">t_ref</span><span class="p">,</span> <span class="n">deg</span><span class="o">=</span><span class="mi">2</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># [a0, a1, a2]</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Uzupełnij do 6 wartości</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">a0</span><span class="p">,</span> <span class="n">a1</span><span class="p">,</span> <span class="n">a2</span> <span class="o">=</span> <span class="n">coeffs</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">a3</span> <span class="o">=</span> <span class="n">a4</span> <span class="o">=</span> <span class="n">a5</span> <span class="o">=</span> <span class="mf">0.0</span>
+</code></pre></div>
+<h3 id="3-wysanie-wspoczynnikow-do-urzadzenia">3. Wysłanie współczynników do urządzenia<a class="headerlink" href="#3-wysanie-wspoczynnikow-do-urzadzenia" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Wyślij 6 współczynników (niewykorzystane wyższe stopnie = 0)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CAL:COEF </span><span class="si">{</span><span class="n">a0</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">a1</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">a2</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">a3</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">a4</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">a5</span><span class="si">:</span><span class="s2">.8e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Ustaw datę kalibracji (YYYY-MM-DD)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;CAL:DATE &quot;2026-05-20&quot;&#39;</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Włącz korekcję</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;CAL:STAT ON&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Zapisz do pamięci flash</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;SYST:CONF:SAVE&quot;</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="4-weryfikacja">4. Weryfikacja<a class="headerlink" href="#4-weryfikacja" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Odczytaj skalibrowaną temperaturę</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">t_cal</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;SENSor:TEMPerature?&quot;</span><span class="p">))</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Odczytaj aktualny stan</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;CAL:STAT?&quot;</span><span class="p">))</span>   <span class="c1"># 1</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;CAL:DATE?&quot;</span><span class="p">))</span>   <span class="c1"># 2026-05-20</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;CAL:COEF?&quot;</span><span class="p">))</span>   <span class="c1"># a0,a1,a2,a3,a4,a5</span>
+</code></pre></div>
+<hr />
+<h2 id="komendy">Komendy<a class="headerlink" href="#komendy" title="Permanent link">&para;</a></h2>
+<h3 id="calibrationcoefficient"><code>CALibration:COEFficient</code><a class="headerlink" href="#calibrationcoefficient" title="Permanent link">&para;</a></h3>
+<p>Ustawia 6 współczynników wielomianu kalibracyjnego.</p>
+<p><strong>Składnia:</strong> <code>CAL:COEF &lt;a0&gt;,&lt;a1&gt;,&lt;a2&gt;,&lt;a3&gt;,&lt;a4&gt;,&lt;a5&gt;</code><br />
+<strong>Parametry:</strong> 6 liczb zmiennoprzecinkowych (scientific notation lub decimal)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;CAL:COEF 0.15e+00,9.98e-01,-1.2e-04,0,0,0&quot;</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="calibrationcoefficient_1"><code>CALibration:COEFficient?</code><a class="headerlink" href="#calibrationcoefficient_1" title="Permanent link">&para;</a></h3>
+<p>Odczytuje aktualnie zapisane współczynniki.</p>
+<p><strong>Składnia:</strong> <code>CAL:COEF?</code><br />
+<strong>Odpowiedź:</strong> 6 liczb oddzielonych przecinkami</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">resp</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;CAL:COEF?&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># np. &quot;1.500000e-01,9.980000e-01,-1.200000e-04,0.000000e+00,0.000000e+00,0.000000e+00&quot;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">coeffs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">resp</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)]</span>
+</code></pre></div>
+<hr />
+<h3 id="calibrationstate"><code>CALibration:STATe</code><a class="headerlink" href="#calibrationstate" title="Permanent link">&para;</a></h3>
+<p>Włącza lub wyłącza stosowanie korekcji kalibracyjnej.</p>
+<p><strong>Składnia:</strong> <code>CAL:STAT &lt;ON|OFF|1|0&gt;</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;CAL:STAT ON&quot;</span><span class="p">)</span>   <span class="c1"># włącz</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;CAL:STAT OFF&quot;</span><span class="p">)</span>  <span class="c1"># wyłącz (dane surowe bez korekcji)</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Pamiętaj o zapisie</p>
+<p>Zmiana stanu kalibracji jest ulotna do czasu wywołania <code>SYST:CONF:SAVE</code>.</p>
+</div>
+<hr />
+<h3 id="calibrationstate_1"><code>CALibration:STATe?</code><a class="headerlink" href="#calibrationstate_1" title="Permanent link">&para;</a></h3>
+<p>Odczytuje stan kalibracji.</p>
+<p><strong>Odpowiedź:</strong> <code>1</code> (aktywna) lub <code>0</code> (nieaktywna)</p>
+<hr />
+<h3 id="calibrationdate"><code>CALibration:DATE</code><a class="headerlink" href="#calibrationdate" title="Permanent link">&para;</a></h3>
+<p>Zapisuje datę kalibracji w formacie <code>YYYY-MM-DD</code> (10 znaków).</p>
+<p><strong>Składnia:</strong> <code>CAL:DATE &lt;"YYYY-MM-DD"&gt;</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;CAL:DATE &quot;2026-05-20&quot;&#39;</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="calibrationdate_1"><code>CALibration:DATE?</code><a class="headerlink" href="#calibrationdate_1" title="Permanent link">&para;</a></h3>
+<p>Odczytuje zapisaną datę kalibracji.</p>
+<p><strong>Odpowiedź:</strong> string <code>"YYYY-MM-DD"</code> lub <code>"----------"</code> jeśli nie ustawiono.</p>
+<hr />
+<h3 id="calibrationreset"><code>CALibration:RESet</code><a class="headerlink" href="#calibrationreset" title="Permanent link">&para;</a></h3>
+<p>Przywraca współczynniki kalibracyjne do wartości identycznościowych (brak korekcji) i wyłącza kalibrację.</p>
+<p><strong>Składnia:</strong> <code>CAL:RES</code><br />
+<strong>Efekt:</strong> a0=0, a1=1, a2..a5=0, cal_active=0, data="----------"</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;CAL:RES&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">inst</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;SYST:CONF:SAVE&quot;</span><span class="p">)</span>  <span class="c1"># utrwal reset w flash</span>
+</code></pre></div>
+<hr />
+<h2 id="wybor-stopnia-wielomianu">Wybór stopnia wielomianu<a class="headerlink" href="#wybor-stopnia-wielomianu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stopień</th>
+<th>Parametry</th>
+<th>Kiedy stosować</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>a0, a1</td>
+<td>Stały offset + skala — czujnik z małą nieliniowością</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+ a2</td>
+<td>Typowa kalibracja w zakresie 0–80 °C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+ a3</td>
+<td>Szeroki zakres z wyraźną krzywizną</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>+ a4, a5</td>
+<td>Tylko gdy dane na to wskazują — ryzyko przepasowania</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Przepasowanie (overfitting)</p>
+<p>Stopień ≥ liczby punktów − 1 daje zerowe residua na punktach kalibracyjnych, ale może dawać duże błędy między punktami. Zawsze weryfikuj kalibrację na punktach <strong>niebędących</strong> w zestawie kalibracyjnym.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

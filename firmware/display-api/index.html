@@ -1,0 +1,1833 @@
+
+<!doctype html>
+<html lang="pl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Dokumentacja urządzenia SDT — USB-termometr z interfejsem SCPI">
+      
+      
+        <meta name="author" content="bartkepl">
+      
+      
+        <link rel="canonical" href="https://bartkepl.github.io/SDT_board/firmware/display-api/">
+      
+      
+        <link rel="prev" href="../sensor-api/">
+      
+      
+        <link rel="next" href="../../todo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>API wyświetlacza - SDT Board Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-wyswietlacza-c" class="md-skip">
+          Przejdź do treści
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Nagłówek">
+    <a href="../.." title="SDT Board Documentation" class="md-header__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SDT Board Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API wyświetlacza
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Ciemny motyw"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Ciemny motyw" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Jasny motyw"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Jasny motyw" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Szukaj" placeholder="Szukaj" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Szukaj">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Wyczyść" aria-label="Wyczyść" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicjowanie wyszukiwania
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Zakładki" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Strona główna
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pierwsze kroki
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../scpi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Komendy SCPI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sprzęt
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Firmware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../todo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  TODO
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Nawigacja" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SDT Board Documentation" class="md-nav__button md-logo" aria-label="SDT Board Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    SDT Board Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bartkepl/SDT_board" title="Przejdź do repozytorium" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strona główna
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pierwsze kroki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../scpi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Komendy SCPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Komendy SCPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scpi/ieee488/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IEEE 488.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scpi/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYSTem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scpi/sensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SENSor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scpi/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DISPlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scpi/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CALibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprzęt
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprzęt
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czujniki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wyświetlacz DLR2416
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Firmware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API czujników
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API wyświetlacza
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API wyświetlacza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#typy-danych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typy danych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Typy danych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#displaysource_t-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DisplaySource_t (display.h)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#displaydata_t-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DisplayData_t (display.h)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funkcje-moduu-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funkcje modułu display.h
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funkcje modułu display.h">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inicjalizacja-i-zadania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicjalizacja i zadania
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sterowanie-jasnoscia-i-stanem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sterowanie jasnością i stanem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zarzadzanie-zawartoscia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zarządzanie zawartością
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obsuga-bedow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsługa błędów
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatowanie-temperatury" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatowanie temperatury
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funkcje-moduu-dlr2416h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funkcje modułu dlr2416.h
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funkcje modułu dlr2416.h">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stałe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inicjalizacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicjalizacja
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#czyszczenie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Czyszczenie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zapis-znakow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zapis znaków
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sterowanie-jasnoscia-i-pwm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sterowanie jasnością i PWM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przykady-uzycia-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przykłady użycia C
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Przykłady użycia C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wyswietlenie-tekstu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyświetlenie tekstu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyswietlenie-temperatury-z-auto-formatem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyświetlenie temperatury (z auto-formatem)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bezposredni-zapis-przez-dlr2416" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bezpośredni zapis przez DLR2416
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyaczenie-wyswietlacza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyłączenie wyświetlacza
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../todo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Spis treści">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Spis treści
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#typy-danych" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typy danych
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Typy danych">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#displaysource_t-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DisplaySource_t (display.h)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#displaydata_t-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DisplayData_t (display.h)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funkcje-moduu-displayh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funkcje modułu display.h
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funkcje modułu display.h">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inicjalizacja-i-zadania" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicjalizacja i zadania
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sterowanie-jasnoscia-i-stanem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sterowanie jasnością i stanem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zarzadzanie-zawartoscia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zarządzanie zawartością
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obsuga-bedow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsługa błędów
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatowanie-temperatury" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatowanie temperatury
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funkcje-moduu-dlr2416h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funkcje modułu dlr2416.h
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funkcje modułu dlr2416.h">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stałe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inicjalizacja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicjalizacja
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#czyszczenie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Czyszczenie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zapis-znakow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zapis znaków
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sterowanie-jasnoscia-i-pwm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sterowanie jasnością i PWM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#przykady-uzycia-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Przykłady użycia C
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Przykłady użycia C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wyswietlenie-tekstu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyświetlenie tekstu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyswietlenie-temperatury-z-auto-formatem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyświetlenie temperatury (z auto-formatem)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bezposredni-zapis-przez-dlr2416" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bezpośredni zapis przez DLR2416
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wyaczenie-wyswietlacza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wyłączenie wyświetlacza
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-wyswietlacza-c">API wyświetlacza (C)<a class="headerlink" href="#api-wyswietlacza-c" title="Permanent link">&para;</a></h1>
+<p>Dokumentacja publicznych funkcji modułów <code>display</code> i <code>dlr2416</code>.</p>
+<hr />
+<h2 id="typy-danych">Typy danych<a class="headerlink" href="#typy-danych" title="Permanent link">&para;</a></h2>
+<h3 id="displaysource_t-displayh"><code>DisplaySource_t</code> (<code>display.h</code>)<a class="headerlink" href="#displaysource_t-displayh" title="Permanent link">&para;</a></h3>
+<p>Enum źródła danych wyświetlacza:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">eDisplaySource_Meas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// Tryb pomiarowy (auto-format temperatury)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">eDisplaySource_Text</span><span class="p">,</span><span class="w">      </span><span class="c1">// Tryb tekstowy (tekst z DISPlay:TEXT)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">eDisplaySource_SIZE</span><span class="w">       </span><span class="c1">// Sentinel — nie używać</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span><span class="w"> </span><span class="n">DisplaySource_t</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="displaydata_t-displayh"><code>DisplayData_t</code> (<code>display.h</code>)<a class="headerlink" href="#displaydata_t-displayh" title="Permanent link">&para;</a></h3>
+<p>Wewnętrzna struktura stanu wyświetlacza (nie używana bezpośrednio — dostęp przez funkcje API):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">measBuffer</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span><span class="w">     </span><span class="c1">// Bufor danych pomiarowych</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">textBuffer</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span><span class="w">     </span><span class="c1">// Bufor tekstu użytkownika</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">measNewData</span><span class="p">;</span><span class="w">    </span><span class="c1">// Flaga nowych danych pomiarowych</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">textNewData</span><span class="p">;</span><span class="w">    </span><span class="c1">// Flaga nowych danych tekstowych</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dispBrightness</span><span class="p">;</span><span class="w"> </span><span class="c1">// Jasność 1–100 (%)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dispActive</span><span class="p">;</span><span class="w">     </span><span class="c1">// Stan: 1=włączony, 0=wyłączony</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">newBrightnessFlag</span><span class="p">;</span><span class="w"> </span><span class="c1">// 1 = jasność do aktualizacji</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">newStateFlag</span><span class="p">;</span><span class="w">      </span><span class="c1">// 1 = stan do aktualizacji</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="n">DisplaySource_t</span><span class="w"> </span><span class="n">activeSource</span><span class="p">;</span><span class="w"> </span><span class="c1">// Aktualnie wybrany tryb</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">}</span><span class="w"> </span><span class="n">DisplayData_t</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Wartości domyślne:</strong>
+- <code>measBuffer</code>: <code>"--------"</code>
+- <code>dispBrightness</code>: <code>4</code> (4%)
+- <code>dispActive</code>: <code>1</code> (włączony)
+- <code>activeSource</code>: <code>eDisplaySource_Meas</code></p>
+<hr />
+<h2 id="funkcje-moduu-displayh">Funkcje modułu <code>display.h</code><a class="headerlink" href="#funkcje-moduu-displayh" title="Permanent link">&para;</a></h2>
+<h3 id="inicjalizacja-i-zadania">Inicjalizacja i zadania<a class="headerlink" href="#inicjalizacja-i-zadania" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_Init</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Inicjalizuje wyświetlacz DLR2416, ustawia domyślną jasność i stan. Wywołać raz po <code>MX_TIM3_Init()</code>.</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_task</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Główne zadanie wyświetlacza — wywołuj w pętli głównej. Wewnętrzny timer 100 ms. Obsługuje:
+- Aktualizację jasności i stanu
+- Wyświetlanie kolejnych błędów (1500 ms/błąd)
+- Odświeżanie aktywnego bufora</p>
+<h3 id="sterowanie-jasnoscia-i-stanem">Sterowanie jasnością i stanem<a class="headerlink" href="#sterowanie-jasnoscia-i-stanem" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w">    </span><span class="nf">Display_SetBrightness</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kt">uint8_t</span><span class="w"> </span><span class="nf">Display_GetBrightness</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Ustawia/pobiera jasność w procentach (1–100).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w">    </span><span class="nf">Display_SetState</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">state</span><span class="p">);</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kt">uint8_t</span><span class="w"> </span><span class="nf">Display_GetState</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Włącza (<code>1</code>) lub wyłącza (<code>0</code>) wyświetlacz.</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DisplayOff</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Natychmiastowe wyłączenie wyświetlacza (wywoływane przed wejściem w DFU).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DisplayClearAll</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Czyści obie połówki wyświetlacza — zeruje zawartość DLR2416.</p>
+<h3 id="zarzadzanie-zawartoscia">Zarządzanie zawartością<a class="headerlink" href="#zarzadzanie-zawartoscia" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_SetMeasurement</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+</code></pre></div>
+Ustawia dane pomiarowe (wywoływane przez firmware po każdym pomiarze). <code>data</code> to 8-znakowy string (lub krótszy, dopełniony spacjami).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_SetText</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+</code></pre></div>
+Ustawia tekst użytkownika (z komendy SCPI <code>DISPlay:TEXT</code>). <code>data</code> to string do 8 znaków.</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_SelectSource</span><span class="p">(</span><span class="n">DisplaySource_t</span><span class="w"> </span><span class="n">src</span><span class="p">);</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">DisplaySource_t</span><span class="w"> </span><span class="nf">Display_GetSource</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Ustawia/pobiera aktywne źródło wyświetlacza.</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Display_GetText</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Zwraca wskaźnik do wewnętrznego bufora tekstu (8 znaków, bez null-terminatora).</p>
+<h3 id="obsuga-bedow">Obsługa błędów<a class="headerlink" href="#obsuga-bedow" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Display_ShowError</span><span class="p">(</span><span class="kt">int16_t</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+</code></pre></div>
+Dodaje kod błędu do kolejki błędów wyświetlacza. Format na ekranie: <code>ERR:XXXX</code>. Każdy błąd wyświetlany 1500 ms. Kolejka mieści 4 wpisy.</p>
+<p>Wywoływana automatycznie przez <code>SCPI_Error()</code> callback przy każdym błędzie SCPI.</p>
+<h3 id="formatowanie-temperatury">Formatowanie temperatury<a class="headerlink" href="#formatowanie-temperatury" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">ConvertFloatTempToChar</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">);</span>
+</code></pre></div>
+Konwertuje float temperatury na 8-bajtowy bufor dla DLR2416:</p>
+<ul>
+<li><code>buf[0]</code> — znak: <code>' '</code> lub <code>'-'</code> dla ujemnych</li>
+<li><code>buf[1..5]</code> — cyfry i kropka dziesiętna</li>
+<li><code>buf[6]</code> — spacja</li>
+<li><code>buf[7]</code> — <code>DEGREE_CHAR</code> (<code>0x1B</code>), specjalny znak stopnia DLR2416</li>
+</ul>
+<p><strong>Uwaga: brak litery 'C'</strong> — bufor ma tylko 8 bajtów.</p>
+<table>
+<thead>
+<tr>
+<th>Wejście</th>
+<th>buf[0..7]</th>
+<th>Widoczny tekst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>25.47</code></td>
+<td><code>20 32 35 2E 34 37 20 1B</code></td>
+<td><code>" 25.47 °"</code></td>
+</tr>
+<tr>
+<td><code>-10.11</code></td>
+<td><code>2D 31 30 2E 31 31 20 1B</code></td>
+<td><code>"-10.11 °"</code></td>
+</tr>
+<tr>
+<td><code>3.5</code></td>
+<td><code>20 33 2E 35 30 30 20 1B</code></td>
+<td><code>" 3.500 °"</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="funkcje-moduu-dlr2416h">Funkcje modułu <code>dlr2416.h</code><a class="headerlink" href="#funkcje-moduu-dlr2416h" title="Permanent link">&para;</a></h2>
+<p>Niskopoziomowy sterownik DLR2416. Używany wewnętrznie przez <code>display.c</code>.</p>
+<h3 id="stae">Stałe<a class="headerlink" href="#stae" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cp">#define DISP1       0       </span><span class="c1">// Identyfikator wyświetlacza 1</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="cp">#define DISP2       1       </span><span class="c1">// Identyfikator wyświetlacza 2</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="cp">#define DEGREE_CHAR 0x1B   </span><span class="c1">// Specjalny kod znaku stopnia DLR2416</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="cm">/* Konfiguracja orientacji — w pliku dlr2416.c */</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="cp">#define SWAP_DISPLAYS 1    </span><span class="c1">// zamień DISP1↔DISP2 (fizyczne rozmieszczenie)</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="cp">#define REVERSE_CHARS 1    </span><span class="c1">// odwróć kolejność znaków w module: pos = 3-i</span>
+</code></pre></div>
+<p>Przy <code>SWAP=1, REV=1</code> znak indeksu <code>i</code> w <code>WriteString8()</code> trafia do modułu <code>(i&lt;4 ? DISP2 : DISP1)</code> na pozycję <code>3 - (i%4)</code>.</p>
+<h3 id="inicjalizacja">Inicjalizacja<a class="headerlink" href="#inicjalizacja" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_Init</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Startuje TIM3 PWM, ustawia CCR=600 (&gt; ARR=255 → 100% brightness), wysyła CLR do obu modułów i czyści wyświetlacz.</p>
+<h3 id="czyszczenie">Czyszczenie<a class="headerlink" href="#czyszczenie" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_Clear</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">disp</span><span class="p">);</span>
+</code></pre></div>
+Czyści jeden moduł (<code>DISP1</code> lub <code>DISP2</code>).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_ClearAll</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Czyści oba moduły.</p>
+<h3 id="zapis-znakow">Zapis znaków<a class="headerlink" href="#zapis-znakow" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_WriteChar</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">disp</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</code></pre></div>
+Zapisuje jeden znak na daną pozycję (0–3) w danym module.</p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disp</code></td>
+<td><code>DISP1</code> (0) lub <code>DISP2</code> (1)</td>
+</tr>
+<tr>
+<td><code>pos</code></td>
+<td>Pozycja znaku: 0–3</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Kod ASCII znaku (lub <code>DEGREE_CHAR</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_WriteString</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">disp</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">str</span><span class="p">);</span>
+</code></pre></div>
+Zapisuje string na jeden moduł (do 4 znaków).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_WriteString8</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">str</span><span class="p">);</span>
+</code></pre></div>
+Zapisuje 8-znakowy string na oba moduły. Pierwsze 4 znaki → DISP1, kolejne 4 → DISP2.</p>
+<h3 id="sterowanie-jasnoscia-i-pwm">Sterowanie jasnością i PWM<a class="headerlink" href="#sterowanie-jasnoscia-i-pwm" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_SetBrightness</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
+</code></pre></div>
+Ustawia jasność 1–100% wg formuły <code>CCR = (1199 × percent) / 100</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">TIM3 ARR = 255</p>
+<p>Dla <code>percent ≥ 22</code>, CCR &gt; 255 = ARR → pin zawsze HIGH (pełna jasność).
+Rzeczywista regulacja PWM działa tylko dla <code>percent ≤ 21</code>.</p>
+</div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_PWM_Enable</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+Włącza sygnał PWM podświetlenia (pin PC14 jako AF11).</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">DLR2416_PWM_Disable</span><span class="p">(</span><span class="n">GPIO_PinState</span><span class="w"> </span><span class="n">state</span><span class="p">);</span>
+</code></pre></div>
+Wyłącza PWM — pin PC14 w tryb GPIO z zadanym stanem (<code>GPIO_PIN_SET</code> lub <code>GPIO_PIN_RESET</code>).</p>
+<hr />
+<h2 id="przykady-uzycia-c">Przykłady użycia C<a class="headerlink" href="#przykady-uzycia-c" title="Permanent link">&para;</a></h2>
+<h3 id="wyswietlenie-tekstu">Wyświetlenie tekstu<a class="headerlink" href="#wyswietlenie-tekstu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">Display_SelectSource</span><span class="p">(</span><span class="n">eDisplaySource_Text</span><span class="p">);</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">Display_SetText</span><span class="p">(</span><span class="s">&quot;HELLO   &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="wyswietlenie-temperatury-z-auto-formatem">Wyświetlenie temperatury (z auto-formatem)<a class="headerlink" href="#wyswietlenie-temperatury-z-auto-formatem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">char</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">ConvertFloatTempToChar</span><span class="p">(</span><span class="n">g_sensor</span><span class="p">.</span><span class="n">fTemp</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">Display_SetMeasurement</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="n">Display_SelectSource</span><span class="p">(</span><span class="n">eDisplaySource_Meas</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="bezposredni-zapis-przez-dlr2416">Bezpośredni zapis przez DLR2416<a class="headerlink" href="#bezposredni-zapis-przez-dlr2416" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1">// Wyświetl &quot;ABCDEFGH&quot; bez warstwy display</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">DLR2416_WriteString8</span><span class="p">(</span><span class="s">&quot;ABCDEFGH&quot;</span><span class="p">);</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="c1">// Wyświetl jeden znak na pozycji 2 modułu 1</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="n">DLR2416_WriteChar</span><span class="p">(</span><span class="n">DISP1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;X&#39;</span><span class="p">);</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="c1">// Ustaw 75% jasność</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="n">DLR2416_SetBrightness</span><span class="p">(</span><span class="mi">75</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="wyaczenie-wyswietlacza">Wyłączenie wyświetlacza<a class="headerlink" href="#wyaczenie-wyswietlacza" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">Display_SetState</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">       </span><span class="c1">// przez API display</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="c1">// lub bezpośrednio:</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="n">DLR2416_PWM_Disable</span><span class="p">(</span><span class="n">GPIO_PIN_RESET</span><span class="p">);</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Powrót do góry
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
